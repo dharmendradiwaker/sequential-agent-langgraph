@@ -46,12 +46,21 @@ cd src
 python complier.py
 ```
 
+## Run with Docker
+
+```bash
+docker build -t weather-agent .
+docker run --env-file .env -p 127.0.0.1:8501:8501 weather-agent
+```
+
+Then open http://localhost:8501. In `.env`, write values without quotes.
+
 ## Project structure
 
 ```
 ├── main.ipynb            # notebook prototype
 ├── requirements.txt
-├── dockerfile            # work in progress
+├── dockerfile            # container image
 └── src/
     ├── state.py          # shared graph state
     ├── LLM.py            # model setup
